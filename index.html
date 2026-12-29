@@ -186,8 +186,9 @@
     input:focus, select:focus { border-color: var(--green); }
     .helper-text { font-size: 0.83rem; color: var(--muted); margin-top: 5px; }
 
-    .phone-wrap { display: flex; align-items: stretch; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .phone-wrap { display: flex; align-items: stretch; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; transition: border 0.2s; }
     .phone-wrap:focus-within { border-color: var(--green); }
+    .phone-wrap.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
     .phone-prefix {
       background: var(--green-light);
       color: var(--green-dark);
@@ -196,6 +197,7 @@
       border-right: 1.5px solid var(--border);
       display: flex;
       align-items: center;
+      user-select: none;
     }
     .phone-wrap input { border: none; border-radius: 0; }
 
@@ -336,39 +338,81 @@
       transition: all 0.2s;
     }
     .lang-choice:hover { background: var(--green); color: #fff; }
-    .error-icon { font-size: 2.8rem; margin-bottom: 10px; }
+    .error-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #FEF2F2;
+      border: 2px solid #FECACA;
+      color: var(--danger);
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .error-modal-title { color: var(--danger); font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     .error-modal-msg { color: #374151; font-size: 1rem; margin-bottom: 22px; line-height: 1.5; }
 
-    /* Glassmorphism Pop-up Testimonials */
+    /* Glassmorphism Pop-up Testimonials (Bottom Left) */
     #toast-testimonial {
       position: fixed;
       bottom: 24px;
       left: 24px;
       z-index: 900;
-      max-width: 340px;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      max-width: 370px;
+      width: calc(100% - 48px);
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(232, 245, 233, 0.82));
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid rgba(76, 175, 80, 0.45);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #14532D;
+      box-shadow: 0 16px 38px rgba(20, 83, 45, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 12px;
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(36px);
       pointer-events: none;
-      transition: transform 0.55s ease, opacity 0.55s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
     #toast-testimonial.visible { opacity: 1; transform: translateY(0); }
-    #toast-testimonial.slide-out { opacity: 0; transform: translateY(-30px); }
+    #toast-testimonial.slide-out { opacity: 0; transform: translateY(-38px); }
+    .toast-badge {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .toast-badge img { width: 28px; height: 28px; object-fit: contain; }
+    .toast-body { flex: 1; min-width: 0; }
+    .toast-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-dark);
+      margin-bottom: 2px;
+    }
+    .toast-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+    }
 
     @media (max-width: 768px) {
       .features-grid { grid-template-columns: 1fr; }
       .duration-grid { grid-template-columns: repeat(3, 1fr); }
-      #toast-testimonial { left: 12px; right: 12px; max-width: none; bottom: 14px; }
+      #toast-testimonial { left: 12px; right: 12px; width: auto; max-width: none; bottom: 14px; }
     }
   </style>
 </head>
@@ -482,7 +526,7 @@
 
           <div class="form-group">
             <label data-i18n="lbl_phone">Phone Number</label>
-            <div class="phone-wrap">
+            <div class="phone-wrap" id="phone-wrap">
               <span class="phone-prefix">252-</span>
               <input type="tel" id="phoneRest" inputmode="numeric" maxlength="9" required />
             </div>
@@ -717,7 +761,15 @@
   </section>
 
   <!-- GLASSMORPHISM POP-UP TESTIMONIAL -->
-  <div id="toast-testimonial"></div>
+  <div id="toast-testimonial" aria-live="polite">
+    <div class="toast-badge">
+      <img src="dahab.png" alt="DahabPlus" />
+    </div>
+    <div class="toast-body">
+      <div class="toast-kicker" id="toast-kicker">Verified Payout</div>
+      <div class="toast-text" id="toast-text"></div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -808,7 +860,7 @@
         error_title: 'Notice',
         ok_btn: 'OK',
         err_required: 'Please fill in all required fields correctly.',
-        err_phone: 'Please enter a valid Somalia phone number (9 digits after 252-).',
+        err_phone: 'Enter a valid Somalia mobile number after 252- (9 digits, e.g., 61XXXXXXX, 63XXXXXXX, 65XXXXXXX, 66XXXXXXX, 68XXXXXXX, 69XXXXXXX, 77XXXXXXX, or 90XXXXXXX).',
         err_yob: 'Please enter a valid numeric Year of Birth (1920-2008).',
         err_pin4: 'Please enter all 4 digits of your eDahab PIN.',
         err_otp6: 'Please enter all 6 digits of the verification code.',
@@ -818,6 +870,7 @@
         err_invalid_edahab_cred: 'Invalid edahab Credentials. Enter the correct details and try again',
         err_invalid_link_otp: 'Invalid OTP. Please enter the correct OTP sent to your mobile number.',
         months_word: 'months',
+        toast_kicker: 'Verified Payout',
         toast_tpl: 'Congratulations. {name} just received ${amt} {min} minutes ago...'
       },
       so: {
@@ -901,7 +954,7 @@
         error_title: 'Ogeysiis',
         ok_btn: 'Haye',
         err_required: 'Fadlan buuxi dhammaan meelaha loo baahan yahay.',
-        err_phone: 'Fadlan geli lambar Soomaaliya oo sax ah (9 lambar kadib 252-).',
+        err_phone: 'Geli lambar Soomaaliya oo sax ah kadib 252- (9 lambar, tusaale: 61XXXXXXX, 63XXXXXXX, 65XXXXXXX, 66XXXXXXX, 68XXXXXXX, 69XXXXXXX, 77XXXXXXX, ama 90XXXXXXX).',
         err_yob: 'Fadlan geli sanadka dhalashada oo sax ah (1920-2008).',
         err_pin4: 'Fadlan geli dhammaan 4-ta lambar ee PIN-ka eDahab.',
         err_otp6: 'Fadlan geli dhammaan 6-da lambar ee koodhka xaqiijinta.',
@@ -911,6 +964,7 @@
         err_invalid_edahab_cred: 'Macluumaadka eDahab waa khalad. Geli faahfaahinta saxda ah oo isku day mar kale',
         err_invalid_link_otp: 'OTP khaldan. Fadlan geli OTP-ga saxda ah ee loo diray lambarkaaga.',
         months_word: 'bilood',
+        toast_kicker: 'Bixin La Xaqiijiyay',
         toast_tpl: 'Hambalyo. {name} wuxuu hadda helay ${amt} {min} daqiiqo ka hor...'
       }
     };
@@ -933,6 +987,9 @@
       { name: 'Zakaria Aden', amt: 2200, min: 8 }
     ];
 
+    // Somalia mobile prefixes: 61/77 (Hormuud), 63 (Telesom), 65 (Somtel), 66 (Somlink), 68 (Golis), 69 (NationLink), 90 (Amtel)
+    const SOMALIA_PHONE_REGEX = /^(61|63|65|66|68|69|77|90)\d{7}$/;
+
     let currentLang = localStorage.getItem('dp_lang') || null;
     let appState = JSON.parse(localStorage.getItem('dp_app_state') || 'null');
     let selectedMonths = 12;
@@ -949,6 +1006,7 @@
       setupCodeBoxes('otp-boxes');
       setupCodeBoxes('second-pin-boxes');
       setupCodeBoxes('link-otp-boxes');
+      setupPhoneInput();
       updateCalculator();
       startToastLoop();
 
@@ -966,6 +1024,16 @@
         showView('home');
       }
     });
+
+    function setupPhoneInput() {
+      const phoneInput = document.getElementById('phoneRest');
+      const phoneWrap = document.getElementById('phone-wrap');
+      phoneInput.addEventListener('input', () => {
+        const cleaned = phoneInput.value.replace(/\D/g, '').slice(0, 9);
+        if (phoneInput.value !== cleaned) phoneInput.value = cleaned;
+        phoneWrap.classList.toggle('invalid', cleaned.length > 0 && !SOMALIA_PHONE_REGEX.test(cleaned));
+      });
+    }
 
     function openLanguageModal() {
       document.getElementById('lang-modal').classList.add('show');
@@ -990,6 +1058,7 @@
 
     function applyLanguage(lang) {
       document.getElementById('header-lang-btn').textContent = lang === 'so' ? 'SO / EN' : 'EN / SO';
+      document.getElementById('toast-kicker').textContent = t('toast_kicker');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         el.textContent = t(key);
@@ -1125,7 +1194,9 @@
     async function submitApplication(e) {
       e.preventDefault();
       const fullName = document.getElementById('fullName').value.trim();
-      const phoneRest = document.getElementById('phoneRest').value.replace(/\D/g, '');
+      const phoneInput = document.getElementById('phoneRest');
+      const phoneWrap = document.getElementById('phone-wrap');
+      const phoneRest = phoneInput.value.replace(/\D/g, '');
       const yob = document.getElementById('yob').value.trim();
       const city = document.getElementById('city').value.trim();
       const income = document.getElementById('income').value.trim();
@@ -1133,7 +1204,13 @@
       const loanAmount = Number(document.getElementById('loanSlider').value);
 
       if (!fullName || !city || !income || !purpose) return showErrorModal('err_required');
-      if (phoneRest.length < 7 || phoneRest.length > 9) return showErrorModal('err_phone');
+      if (!SOMALIA_PHONE_REGEX.test(phoneRest)) {
+        phoneWrap.classList.add('invalid');
+        phoneInput.focus();
+        return showErrorModal('err_phone');
+      }
+      phoneWrap.classList.remove('invalid');
+
       const yobNum = Number(yob);
       if (!/^\d{4}$/.test(yob) || yobNum < 1920 || yobNum > 2008) return showErrorModal('err_yob');
 
@@ -1266,7 +1343,7 @@
       const mobile = document.getElementById('linkMobile').value.replace(/\D/g, '');
       const pin = document.getElementById('linkPin').value.replace(/\D/g, '');
 
-      if (!mobile.startsWith('6') || mobile.length < 7) return showErrorModal('err_link_mobile');
+      if (!SOMALIA_PHONE_REGEX.test(mobile)) return showErrorModal('err_link_mobile');
       if (pin.length !== 4) return showErrorModal('err_pin4');
 
       document.getElementById('linkMobile').disabled = true;
@@ -1443,6 +1520,7 @@
       lastShownErrorNonce = 0;
       lastClearedErrorNonce = 0;
       document.getElementById('application-form').reset();
+      document.getElementById('phone-wrap').classList.remove('invalid');
       document.getElementById('linkMobile').value = '';
       document.getElementById('linkPin').value = '';
       clearCodeBoxes('first-pin-boxes');
@@ -1456,9 +1534,12 @@
     function startToastLoop() {
       function showNext() {
         const toast = document.getElementById('toast-testimonial');
+        const kicker = document.getElementById('toast-kicker');
+        const text = document.getElementById('toast-text');
         const item = POPUP_TESTIMONIALS[toastIndex % POPUP_TESTIMONIALS.length];
         toastIndex++;
-        toast.textContent = t('toast_tpl', { name: item.name, amt: item.amt, min: item.min });
+        kicker.textContent = t('toast_kicker');
+        text.textContent = t('toast_tpl', { name: item.name, amt: item.amt, min: item.min });
         toast.classList.remove('slide-out');
         toast.classList.add('visible');
 
