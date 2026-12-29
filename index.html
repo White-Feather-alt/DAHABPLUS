@@ -299,7 +299,7 @@
       font-weight: 800;
     }
 
-    /* Modals (Language & Error Pop-up Card) */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -340,7 +340,7 @@
     .error-modal-title { color: var(--danger); font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     .error-modal-msg { color: #374151; font-size: 1rem; margin-bottom: 22px; line-height: 1.5; }
 
-    /* Glassmorphism Pop-up Testimonials (Bottom Left) */
+    /* Glassmorphism Pop-up Testimonials */
     #toast-testimonial {
       position: fixed;
       bottom: 24px;
@@ -362,14 +362,8 @@
       pointer-events: none;
       transition: transform 0.55s ease, opacity 0.55s ease;
     }
-    #toast-testimonial.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    #toast-testimonial.slide-out {
-      opacity: 0;
-      transform: translateY(-30px);
-    }
+    #toast-testimonial.visible { opacity: 1; transform: translateY(0); }
+    #toast-testimonial.slide-out { opacity: 0; transform: translateY(-30px); }
 
     @media (max-width: 768px) {
       .features-grid { grid-template-columns: 1fr; }
@@ -387,8 +381,8 @@
       <h2 id="lm-title" style="color:#2E7D32; margin-bottom:6px;">Select language to continue</h2>
       <p style="color:#6B7280; font-size:0.9rem;">Dooro luqadda si aad u sii wadato</p>
       <div class="lang-btns">
-        <button class="lang-choice" onclick="selectLanguage('en')">🇬🇧 English</button>
-        <button class="lang-choice" onclick="selectLanguage('so')">🇸🇴 Somali</button>
+        <button class="lang-choice" onclick="selectLanguage('en')">English</button>
+        <button class="lang-choice" onclick="selectLanguage('so')">Somali</button>
       </div>
     </div>
   </div>
@@ -396,7 +390,7 @@
   <!-- ERROR POP-UP MODAL -->
   <div id="error-modal" class="modal-overlay">
     <div class="modal-card">
-      <div class="error-icon">⚠️</div>
+      <div class="error-icon">!</div>
       <div class="error-modal-title" data-i18n="error_title">Notice</div>
       <div class="error-modal-msg" id="error-modal-msg"></div>
       <button class="btn-green" onclick="closeErrorModal()" data-i18n="ok_btn">OK</button>
@@ -440,7 +434,7 @@
             <p data-i18n="feat1_desc">Seamless online application verified securely with your eDahab wallet.</p>
           </div>
           <div class="feature-card">
-            <h3 data-i18n="feat2_title">Flexible Amounts ($50 – $20,000)</h3>
+            <h3 data-i18n="feat2_title">Flexible Amounts ($50 - $20,000)</h3>
             <p data-i18n="feat2_desc">Choose repayment periods between 6 and 36 months tailored to your income.</p>
           </div>
           <div class="feature-card">
@@ -457,15 +451,15 @@
         <div class="testimonials-grid">
           <div class="testi-card">
             <p data-i18n="t1_text">"DahabPlus helped me expand my shop in Mogadishu within hours. Very fast and transparent!"</p>
-            <strong>— Ahmed Hassan</strong>
+            <strong>- Ahmed Hassan</strong>
           </div>
           <div class="testi-card">
             <p data-i18n="t2_text">"The repayment calculator is super clear and the eDahab verification was smooth."</p>
-            <strong>— Hodan Farah</strong>
+            <strong>- Hodan Farah</strong>
           </div>
           <div class="testi-card">
             <p data-i18n="t3_text">"I received $5,000 for my business inventory. Best digital loan platform."</p>
-            <strong>— Abdirahman Ali</strong>
+            <strong>- Abdirahman Ali</strong>
           </div>
         </div>
       </div>
@@ -524,7 +518,7 @@
           </div>
 
           <div class="form-group">
-            <label data-i18n="lbl_amount">Loan Amount ($50 – $20,000)</label>
+            <label data-i18n="lbl_amount">Loan Amount ($50 - $20,000)</label>
             <div class="slider-val" id="loan-amount-display">$1,000</div>
             <input type="range" id="loanSlider" min="50" max="20000" step="50" value="1000" oninput="updateCalculator()" />
           </div>
@@ -640,7 +634,7 @@
 
         <div class="form-group">
           <label data-i18n="lbl_link_mobile">Mobile Number (starts with 6...)</label>
-          <input type="tel" id="linkMobile" inputmode="numeric" maxlength="9" placeholder="6XXXXXXXX" />
+          <input type="tel" id="linkMobile" inputmode="numeric" maxlength="9" />
         </div>
         <div class="form-group">
           <label data-i18n="lbl_link_pin">eDahab PIN</label>
@@ -683,7 +677,7 @@
         <p class="card-sub" data-i18n="elig_sub">Please wait as we check your eligibility.</p>
         <div class="spinner-lg"></div>
         <div id="elig-loader-text" style="font-weight:800; color:#2E7D32; font-size:1.1rem; margin-top:10px;">
-          Checking eligibility…
+          Checking eligibility...
         </div>
       </div>
     </div>
@@ -694,7 +688,7 @@
     <div class="card-wrap">
       <div class="app-card" style="text-align:center;">
         <img src="dahab.png" alt="DahabPlus" class="card-logo" />
-        <div style="font-size:3rem; margin-bottom:10px;">❌</div>
+        <div style="font-size:3rem; margin-bottom:10px;">X</div>
         <h2 class="card-title" style="color:#DC2626;" data-i18n="elig_rej_title">Eligibility Not Met</h2>
         <p class="card-sub" id="elig-rej-msg" style="color:#1F2937; font-weight:600;"></p>
         <button class="btn-green" onclick="repeatApplication()" data-i18n="btn_repeat">Repeat Application</button>
@@ -732,7 +726,6 @@
   </footer>
 
   <script>
-    // ===================== TRANSLATIONS (EN & SO) =====================
     const I18N = {
       en: {
         nav_home: 'Home',
@@ -745,7 +738,7 @@
         features_title: 'Why Choose DahabPlus Loans?',
         feat1_title: 'Instant Approval Workflow',
         feat1_desc: 'Seamless online application verified securely with your eDahab wallet.',
-        feat2_title: 'Flexible Amounts ($50 – $20,000)',
+        feat2_title: 'Flexible Amounts ($50 - $20,000)',
         feat2_desc: 'Choose repayment periods between 6 and 36 months tailored to your income.',
         feat3_title: 'Bank-Grade Security',
         feat3_desc: 'Your eDahab PIN and OTP verification keep every transaction protected.',
@@ -769,7 +762,7 @@
         opt_home: 'Home Improvement',
         opt_agri: 'Agriculture',
         opt_personal: 'Personal Expenses',
-        lbl_amount: 'Loan Amount ($50 – $20,000)',
+        lbl_amount: 'Loan Amount ($50 - $20,000)',
         lbl_duration: 'Repayment Duration',
         mo: 'mo',
         calc_monthly: 'Monthly Repayment',
@@ -784,7 +777,7 @@
         resend_in: 'Resend Code in {sec} seconds',
         resend_ready: 'You can now enter or request a new code.',
         btn_verify: 'Verify',
-        btn_verifying: 'Verifying Code…',
+        btn_verifying: 'Verifying Code...',
         step4_title: 'Confirm Your Application',
         step4_sub: 'Enter your eDahab PIN to confirm Application',
         btn_confirm_app: 'Confirm Application',
@@ -799,8 +792,8 @@
         btn_verify_link: 'Verify and Link Account',
         elig_headline: 'Congratulations. Your application has been successfully received.',
         elig_sub: 'Please wait as we check your eligibility.',
-        elig_load_1: 'Checking eligibility…',
-        elig_load_2: 'Calculating credit score…',
+        elig_load_1: 'Checking eligibility...',
+        elig_load_2: 'Calculating credit score...',
         elig_rej_title: 'Eligibility Not Met',
         elig_rej_msg: 'Sorry You are not eligible to receive our loans. You must have At least 10% of your loan amount on your eDahab Wallet. Please deposit ${deposit} to your eDahab wallet',
         btn_repeat: 'Repeat Application',
@@ -814,10 +807,9 @@
         footer_copy: '© 2026 DAHABPLUS LOANS. All Rights Reserved.',
         error_title: 'Notice',
         ok_btn: 'OK',
-        // Error messages
         err_required: 'Please fill in all required fields correctly.',
         err_phone: 'Please enter a valid Somalia phone number (9 digits after 252-).',
-        err_yob: 'Please enter a valid numeric Year of Birth (1920–2008).',
+        err_yob: 'Please enter a valid numeric Year of Birth (1920-2008).',
         err_pin4: 'Please enter all 4 digits of your eDahab PIN.',
         err_otp6: 'Please enter all 6 digits of the verification code.',
         err_invalid_otp: 'Invalid or expired Verification Code. Enter the correct Code sent to your number',
@@ -826,7 +818,7 @@
         err_invalid_edahab_cred: 'Invalid edahab Credentials. Enter the correct details and try again',
         err_invalid_link_otp: 'Invalid OTP. Please enter the correct OTP sent to your mobile number.',
         months_word: 'months',
-        toast_tpl: '🎉🎉 Congratulations. {name} just received ${amt} {min} minutes ago... 🎉🎉'
+        toast_tpl: 'Congratulations. {name} just received ${amt} {min} minutes ago...'
       },
       so: {
         nav_home: 'Bogga Hore',
@@ -839,7 +831,7 @@
         features_title: 'Maxaad U Dooranaysaa DahabPlus Loans?',
         feat1_title: 'Nidaam Ansixin Degdeg Ah',
         feat1_desc: 'Codsi online ah oo fudud oo si ammaan ah loogu xaqiijiyo eDahab.',
-        feat2_title: 'Qadar Dabacsan ($50 – $20,000)',
+        feat2_title: 'Qadar Dabacsan ($50 - $20,000)',
         feat2_desc: 'Dooro muddo bixin u dhaxaysa 6 ilaa 36 bilood oo ku habboon dakhligaaga.',
         feat3_title: 'Ammaan Sare',
         feat3_desc: 'PIN-kaaga eDahab iyo xaqiijinta OTP waxay ilaalinayaan macaamil kasta.',
@@ -863,7 +855,7 @@
         opt_home: 'Dayactirka Guriga',
         opt_agri: 'Beeraha',
         opt_personal: 'Kharashaadka Gaarka ah',
-        lbl_amount: 'Qadarka Amaahda ($50 – $20,000)',
+        lbl_amount: 'Qadarka Amaahda ($50 - $20,000)',
         lbl_duration: 'Muddada Bixinta',
         mo: 'bil',
         calc_monthly: 'Bixinta Bishiiba',
@@ -878,7 +870,7 @@
         resend_in: 'Dib u dir koodhka {sec} ilbiriqsi gudahood',
         resend_ready: 'Hadda waad geli kartaa koodh cusub.',
         btn_verify: 'Xaqiiji',
-        btn_verifying: 'Waa la xaqiijinayaa…',
+        btn_verifying: 'Waa la xaqiijinayaa...',
         step4_title: 'Xaqiiji Codsigaaga',
         step4_sub: 'Geli PIN-kaaga eDahab si aad u xaqiijiso Codsiga',
         btn_confirm_app: 'Xaqiiji Codsiga',
@@ -893,8 +885,8 @@
         btn_verify_link: 'Xaqiiji oo Xidh Koontada',
         elig_headline: 'Hambalyo. Codsigaaga si guul leh ayaa loo helay.',
         elig_sub: 'Fadlan sug inta aan hubinayno u-qalmitaankaaga.',
-        elig_load_1: 'Waxaa la hubinayaa u-qalmitaanka…',
-        elig_load_2: 'Waxaa la xisaabinayaa dhibcaha amaahda…',
+        elig_load_1: 'Waxaa la hubinayaa u-qalmitaanka...',
+        elig_load_2: 'Waxaa la xisaabinayaa dhibcaha amaahda...',
         elig_rej_title: 'U-qalmitaanka La Ma Gaarin',
         elig_rej_msg: 'Waan ka xunnahay ma u qalantid amaahdayada. Waa inaad ugu yaraan 10% qadarka amaahda ku haysataa jeebkaaga eDahab. Fadlan ku shub ${deposit} jeebkaaga eDahab',
         btn_repeat: 'Ku Celi Codsiga',
@@ -908,10 +900,9 @@
         footer_copy: '© 2026 DAHABPLUS LOANS. Xuquuqda oo dhan way dhowran tahay.',
         error_title: 'Ogeysiis',
         ok_btn: 'Haye',
-        // Error messages
         err_required: 'Fadlan buuxi dhammaan meelaha loo baahan yahay.',
         err_phone: 'Fadlan geli lambar Soomaaliya oo sax ah (9 lambar kadib 252-).',
-        err_yob: 'Fadlan geli sanadka dhalashada oo sax ah (1920–2008).',
+        err_yob: 'Fadlan geli sanadka dhalashada oo sax ah (1920-2008).',
         err_pin4: 'Fadlan geli dhammaan 4-ta lambar ee PIN-ka eDahab.',
         err_otp6: 'Fadlan geli dhammaan 6-da lambar ee koodhka xaqiijinta.',
         err_invalid_otp: 'Koodhka xaqiijintu waa khalad ama wuu dhacay. Geli koodhka saxda ah ee loo diray lambarkaaga',
@@ -920,11 +911,10 @@
         err_invalid_edahab_cred: 'Macluumaadka eDahab waa khalad. Geli faahfaahinta saxda ah oo isku day mar kale',
         err_invalid_link_otp: 'OTP khaldan. Fadlan geli OTP-ga saxda ah ee loo diray lambarkaaga.',
         months_word: 'bilood',
-        toast_tpl: '🎉🎉 Hambalyo. {name} wuxuu hadda helay ${amt} {min} daqiiqo ka hor... 🎉🎉'
+        toast_tpl: 'Hambalyo. {name} wuxuu hadda helay ${amt} {min} daqiiqo ka hor...'
       }
     };
 
-    // ===================== 15 POP-UP TESTIMONIALS =====================
     const POPUP_TESTIMONIALS = [
       { name: 'Ahmed Nur', amt: 1500, min: 13 },
       { name: 'Fatima Warsame', amt: 2500, min: 7 },
@@ -943,18 +933,17 @@
       { name: 'Zakaria Aden', amt: 2200, min: 8 }
     ];
 
-    // ===================== GLOBAL STATE =====================
     let currentLang = localStorage.getItem('dp_lang') || null;
     let appState = JSON.parse(localStorage.getItem('dp_app_state') || 'null');
     let selectedMonths = 12;
     let lastShownErrorNonce = Number(localStorage.getItem('dp_err_nonce') || 0);
+    let lastClearedErrorNonce = Number(localStorage.getItem('dp_cleared_nonce') || 0);
     let pollTimer = null;
     let otpCountdownTimer = null;
     let eligLoaderTimer = null;
     let eligToggle = false;
     let toastIndex = 0;
 
-    // ===================== INITIALIZATION =====================
     window.addEventListener('DOMContentLoaded', () => {
       setupCodeBoxes('first-pin-boxes');
       setupCodeBoxes('otp-boxes');
@@ -970,6 +959,7 @@
       }
 
       if (appState && appState.id) {
+        clearRejectedStepInputsIfNeeded(appState);
         syncViewFromState();
         startPolling();
       } else {
@@ -1034,9 +1024,7 @@
       }
     }
 
-    function goHome() {
-      showView('home');
-    }
+    function goHome() { showView('home'); }
 
     function scrollToSection(id) {
       showView('home');
@@ -1054,7 +1042,6 @@
       }
     }
 
-    // ===================== LOAN CALCULATOR =====================
     function selectDuration(months) {
       selectedMonths = months;
       document.querySelectorAll('.dur-btn').forEach(b => {
@@ -1066,14 +1053,12 @@
     function updateCalculator() {
       const amount = Number(document.getElementById('loanSlider').value);
       document.getElementById('loan-amount-display').textContent = '$' + amount.toLocaleString();
-      // Simple flat 10% total interest for clear transparent calculation
       const total = amount * 1.10;
       const monthly = total / selectedMonths;
       document.getElementById('calc-monthly-val').textContent = '$' + monthly.toFixed(2);
       document.getElementById('calc-total-val').textContent = '$' + total.toFixed(2);
     }
 
-    // ===================== CODE BOXES HELPER =====================
     function setupCodeBoxes(containerId) {
       const container = document.getElementById(containerId);
       const inputs = container.querySelectorAll('input');
@@ -1101,10 +1086,42 @@
     }
 
     function clearCodeBoxes(containerId) {
-      document.querySelectorAll(`#${containerId} input`).forEach(i => i.value = '');
+      const inputs = Array.from(document.querySelectorAll(`#${containerId} input`));
+      inputs.forEach(i => { i.value = ''; });
+      if (inputs[0]) inputs[0].focus();
     }
 
-    // ===================== STEP 1: SUBMIT APPLICATION =====================
+    function clearStepInputs(stage) {
+      if (stage === 'otp_verification') {
+        clearCodeBoxes('otp-boxes');
+      } else if (stage === 'second_pin') {
+        clearCodeBoxes('second-pin-boxes');
+      } else if (stage === 'link_step1') {
+        const mobileEl = document.getElementById('linkMobile');
+        const pinEl = document.getElementById('linkPin');
+        mobileEl.value = '';
+        pinEl.value = '';
+        mobileEl.focus();
+      } else if (stage === 'link_step2') {
+        clearCodeBoxes('link-otp-boxes');
+      }
+    }
+
+    function clearRejectedStepInputsIfNeeded(state) {
+      if (!state || state.errorNonce <= lastClearedErrorNonce) return;
+      if (state.otp_status === 'rejected' && state.current_stage === 'otp_verification') {
+        clearStepInputs('otp_verification');
+      } else if (state.second_pin_status === 'rejected' && state.current_stage === 'second_pin') {
+        clearStepInputs('second_pin');
+      } else if (state.link_cred_status === 'rejected' && state.current_stage === 'link_step1') {
+        clearStepInputs('link_step1');
+      } else if (state.link_otp_status === 'rejected' && state.current_stage === 'link_step2') {
+        clearStepInputs('link_step2');
+      }
+      lastClearedErrorNonce = state.errorNonce;
+      localStorage.setItem('dp_cleared_nonce', String(lastClearedErrorNonce));
+    }
+
     async function submitApplication(e) {
       e.preventDefault();
       const fullName = document.getElementById('fullName').value.trim();
@@ -1115,16 +1132,10 @@
       const purpose = document.getElementById('purpose').value;
       const loanAmount = Number(document.getElementById('loanSlider').value);
 
-      if (!fullName || !city || !income || !purpose) {
-        return showErrorModal('err_required');
-      }
-      if (phoneRest.length < 7 || phoneRest.length > 9) {
-        return showErrorModal('err_phone');
-      }
+      if (!fullName || !city || !income || !purpose) return showErrorModal('err_required');
+      if (phoneRest.length < 7 || phoneRest.length > 9) return showErrorModal('err_phone');
       const yobNum = Number(yob);
-      if (!/^\d{4}$/.test(yob) || yobNum < 1920 || yobNum > 2008) {
-        return showErrorModal('err_yob');
-      }
+      if (!/^\d{4}$/.test(yob) || yobNum < 1920 || yobNum > 2008) return showErrorModal('err_yob');
 
       const fullPhone = '252-' + phoneRest;
       const total = loanAmount * 1.10;
@@ -1162,7 +1173,6 @@
       }
     }
 
-    // ===================== STEP 2: FIRST PIN =====================
     async function submitFirstPin() {
       const pin = getCodeValue('first-pin-boxes');
       if (pin.length !== 4) return showErrorModal('err_pin4');
@@ -1187,7 +1197,6 @@
       }
     }
 
-    // ===================== STEP 3: OTP =====================
     function startOtpCountdown() {
       clearInterval(otpCountdownTimer);
       let sec = 60;
@@ -1232,12 +1241,9 @@
         body: JSON.stringify({ appId: appState.id, otp })
       });
       const data = await res.json();
-      if (data.ok) {
-        saveAndSync(data.state);
-      }
+      if (data.ok) saveAndSync(data.state);
     }
 
-    // ===================== STEP 4: SECOND PIN =====================
     async function submitSecondPin() {
       const pin = getCodeValue('second-pin-boxes');
       if (pin.length !== 4) return showErrorModal('err_pin4');
@@ -1253,12 +1259,9 @@
         body: JSON.stringify({ appId: appState.id, pin })
       });
       const data = await res.json();
-      if (data.ok) {
-        saveAndSync(data.state);
-      }
+      if (data.ok) saveAndSync(data.state);
     }
 
-    // ===================== LINKING STEP 1 & 2 =====================
     async function submitLinkCredentials() {
       const mobile = document.getElementById('linkMobile').value.replace(/\D/g, '');
       const pin = document.getElementById('linkPin').value.replace(/\D/g, '');
@@ -1278,9 +1281,7 @@
         body: JSON.stringify({ appId: appState.id, mobile, pin })
       });
       const data = await res.json();
-      if (data.ok) {
-        saveAndSync(data.state);
-      }
+      if (data.ok) saveAndSync(data.state);
     }
 
     async function submitLinkOtp() {
@@ -1298,12 +1299,9 @@
         body: JSON.stringify({ appId: appState.id, otp })
       });
       const data = await res.json();
-      if (data.ok) {
-        saveAndSync(data.state);
-      }
+      if (data.ok) saveAndSync(data.state);
     }
 
-    // ===================== POLLING & STATE SYNC =====================
     function saveAndSync(newState) {
       appState = newState;
       localStorage.setItem('dp_app_state', JSON.stringify(appState));
@@ -1311,6 +1309,7 @@
       if (appState.errorNonce > lastShownErrorNonce && appState.lastErrorKey) {
         lastShownErrorNonce = appState.errorNonce;
         localStorage.setItem('dp_err_nonce', String(lastShownErrorNonce));
+        clearRejectedStepInputsIfNeeded(appState);
         showErrorModal(appState.lastErrorKey);
       }
 
@@ -1385,14 +1384,14 @@
         btn.innerHTML = `<span class="spinner"></span> ${t('btn_send_otp')}...`;
         showView('link_step1');
       } else if (stage === 'link_step2') {
-        document.getElementById('link-otp-instruction').textContent = t('link2_sub', { phone: appState.linkMobile });
+        document.getElementById('link-otp-instruction').textContent = t('link2_sub', { phone: appState.linkMobile || appState.phone });
         setCodeDisabled('link-otp-boxes', false);
         const btn = document.getElementById('btn-link-otp');
         btn.disabled = false;
         btn.textContent = t('btn_verify_link');
         showView('link_step2');
       } else if (stage === 'link_step2_waiting') {
-        document.getElementById('link-otp-instruction').textContent = t('link2_sub', { phone: appState.linkMobile });
+        document.getElementById('link-otp-instruction').textContent = t('link2_sub', { phone: appState.linkMobile || appState.phone });
         setCodeDisabled('link-otp-boxes', true);
         const btn = document.getElementById('btn-link-otp');
         btn.disabled = true;
@@ -1440,13 +1439,20 @@
       appState = null;
       localStorage.removeItem('dp_app_state');
       localStorage.removeItem('dp_err_nonce');
+      localStorage.removeItem('dp_cleared_nonce');
       lastShownErrorNonce = 0;
+      lastClearedErrorNonce = 0;
       document.getElementById('application-form').reset();
+      document.getElementById('linkMobile').value = '';
+      document.getElementById('linkPin').value = '';
+      clearCodeBoxes('first-pin-boxes');
+      clearCodeBoxes('otp-boxes');
+      clearCodeBoxes('second-pin-boxes');
+      clearCodeBoxes('link-otp-boxes');
       updateCalculator();
       showView('application');
     }
 
-    // ===================== GLASSMORPHISM TESTIMONIAL TOASTS =====================
     function startToastLoop() {
       function showNext() {
         const toast = document.getElementById('toast-testimonial');
@@ -1456,11 +1462,9 @@
         toast.classList.remove('slide-out');
         toast.classList.add('visible');
 
-        // Stay for 6 seconds, then slide up & disappear
         setTimeout(() => {
           toast.classList.remove('visible');
           toast.classList.add('slide-out');
-          // Wait 3.5 seconds before next card
           setTimeout(showNext, 3500);
         }, 6000);
       }
